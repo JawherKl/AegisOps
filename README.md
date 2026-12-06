@@ -57,7 +57,7 @@ The current milestone is **Phase 1: Instrumentation** (Months 1–6). The four f
 
 ## Architecture
 
-The full system spans three layers—the Kubernetes testbed, the Python telemetry runtime, and the ground-truth storage that anchors every experiment. The diagram is **clickable**: each node opens the corresponding file in this repository.
+The full system spans three layers the Kubernetes testbed, the Python telemetry runtime, and the ground-truth storage that anchors every experiment. The diagram is **clickable**: each node opens the corresponding file in this repository.
 
 > **Color legend:** blue = application services · orange = observability backends · red = chaos injection · cyan = telemetry runtime · gray dashed = Phase 2+ components.
 
