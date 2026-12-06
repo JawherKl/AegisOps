@@ -249,7 +249,7 @@ Deploys Online Boutique with OpenTelemetry export wired through the OTEL Collect
 aegisops-collect --namespace online-boutique --lookback-minutes 5 --limit 20
 ```
 
-Prints a chronological stream of `TelemetryEvent` objects Prometheus alerts, Loki log lines, and metric samples—all in the same schema, regardless of source.
+Prints a chronological stream of `TelemetryEvent` objects Prometheus alerts, Loki log lines, and metric samples all in the same schema, regardless of source.
 
 ### 4. Inject a labeled failure
 
