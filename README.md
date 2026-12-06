@@ -428,7 +428,7 @@ If you use AegisOps in your research, please cite:
 ```bibtex
 @software{aegisops2026,
   title   = {AegisOps: A Reproducible Research Testbed for Safe, LLM-Augmented DevOps Automation},
-  author  = {<Your Name>},
+  author  = {JawherKl},
   year    = {2026},
   url     = {https://github.com/JawherKl/aegisops},
   note    = {PhD research artifact}
