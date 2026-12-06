@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Inject a named chaos scenario and record its ground-truth window.
 
