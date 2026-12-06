@@ -267,12 +267,12 @@ Applies a `PodChaos` experiment to the frontend deployment, waits for the inject
 
 | Tool | Minimum version | Purpose |
 |---|---|---|
-| Docker | ≥ 20 | Kind runs Kubernetes inside containers |
+| [Docker](https://docker-docs.uclv.cu/) | ≥ 20 | Kind runs Kubernetes inside containers |
 | [Kind](https://kind.sigs.k8s.io/) | ≥ 0.20 | Local Kubernetes cluster |
 | [kubectl](https://kubernetes.io/docs/tasks/tools/) | ≥ 1.27 | Cluster interaction |
 | [Helm](https://helm.sh/) | ≥ 3.13 | Chart installation |
 | [Ollama](https://ollama.com/download) | latest | Local LLM inference (Phase 1 Step 5) |
-| Python | ≥ 3.10 | AegisOps runtime |
+| [Python](https://docs.python.org/3/) | ≥ 3.10 | AegisOps runtime |
 | `make`, `curl` | — | Orchestration and readiness checks |
 
 Docker Desktop must have **≥ 8 GB RAM** allocated for the multi-node Kind cluster and the observability stack.
