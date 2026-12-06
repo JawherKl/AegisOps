@@ -13,6 +13,7 @@ spec:
       labels:
         app: adservice
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: adservice
       terminationGracePeriodSeconds: 5
       securityContext:
@@ -108,6 +109,7 @@ spec:
       labels:
         app: shippingservice
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: shippingservice
       securityContext:
         fsGroup: 1000
@@ -195,6 +197,7 @@ spec:
       labels:
         app: checkoutservice
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: checkoutservice
       securityContext:
         fsGroup: 1000
@@ -291,6 +294,7 @@ spec:
       labels:
         app: currencyservice
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: currencyservice
       terminationGracePeriodSeconds: 5
       securityContext:
@@ -379,6 +383,7 @@ spec:
       labels:
         app: emailservice
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: emailservice
       terminationGracePeriodSeconds: 5
       securityContext:
@@ -468,6 +473,7 @@ spec:
       labels:
         app: productcatalogservice
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: productcatalogservice
       terminationGracePeriodSeconds: 5
       securityContext:
@@ -557,6 +563,7 @@ spec:
       annotations:
         sidecar.istio.io/rewriteAppHTTPProbers: "true"
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: frontend
       securityContext:
         fsGroup: 1000
@@ -697,6 +704,7 @@ spec:
       labels:
         app: recommendationservice
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: recommendationservice
       terminationGracePeriodSeconds: 5
       securityContext:
@@ -791,6 +799,7 @@ spec:
       annotations:
         sidecar.istio.io/rewriteAppHTTPProbers: "true"
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: loadgenerator
       terminationGracePeriodSeconds: 5
       restartPolicy: Always
@@ -892,6 +901,7 @@ spec:
       labels:
         app: cartservice
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: cartservice
       terminationGracePeriodSeconds: 5
       securityContext:
