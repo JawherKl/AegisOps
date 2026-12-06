@@ -1,0 +1,103 @@
+# .pre-commit-config.yaml
+#
+# AegisOps pre-commit hooks.
+#
+# Install once per clone:
+#   pre-commit install
+#   pre-commit install --hook-type commit-msg
+#
+# Run manually against all files:
+#   pre-commit run --all-files
+#
+# Every `rev` is pinned deliberately. Bumping a hook is a reproducibility
+# change and should be done in a dedicated PR.
+
+default_stages: [pre-commit]
+fail_fast: false
+
+repos:
+  # ---------------------------------------------------------------------------
+  # Generic hygiene: applies to every file type.
+  # ---------------------------------------------------------------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        # Helm templates and Markdown tables are sensitive to trailing spaces.
+      - id: end-of-file-fixer
+        # POSIX text files should end with exactly one newline.
+      - id: check-yaml
+        # Validates infra/helm/*.yaml, chaos/experiments/*.yaml, scenarios.yaml.
+      - id: check-json
+        # Validates benchmarks/chaos-ground-truth/*.json.
+      - id: check-toml
+        # Validates pyproject.toml.
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+        # Prevents accidentally committing large telemetry dumps or model files.
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+        # The repo targets Linux/Kind; CRLF breaks shell scripts.
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+
+  # ---------------------------------------------------------------------------
+  # Python: lint + format (replaces flake8, isort, and black).
+  # ---------------------------------------------------------------------------
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.1
+    hooks:
+      - id: ruff
+        args: ["--fix", "--exit-non-zero-on-fix"]
+        # --exit-non-zero-on-fix ensures CI fails if a fix was applied,
+        # so the fixed file must be re-staged and committed.
+      - id: ruff-format
+        # Deterministic formatting; matches `ruff format` in CI.
+
+  # ---------------------------------------------------------------------------
+  # Shell scripts: scripts/*.sh (preflight, wait-for-observability).
+  # ---------------------------------------------------------------------------
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.10.0.1
+    hooks:
+      - id: shellcheck
+        files: ^scripts/.*\.sh$
+        # Catches unquoted variables, missing `set -euo pipefail`, etc.
+
+  # ---------------------------------------------------------------------------
+  # Markdown: docs/*.md, README.md, CONTRIBUTING.md.
+  # ---------------------------------------------------------------------------
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.45.0
+    hooks:
+      - id: markdownlint
+        args:
+          - "--fix"
+          - "--disable"
+          - "MD013"   # line-length: tables and code blocks legitimately exceed 80 cols
+          - "MD033"   # inline HTML: used in docs for centred callouts
+          - "MD041"   # first-line-heading: some files start with a blockquote status line
+        files: \.md$
+        exclude: ^(benchmarks/|notebooks/)
+
+  # ---------------------------------------------------------------------------
+  # Commit message: Conventional Commits (see CONTRIBUTING.md §6.2).
+  # ---------------------------------------------------------------------------
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.2.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert, chaos]
+        # The `chaos` type is project-specific: new failure scenarios.
+
+  # ---------------------------------------------------------------------------
+  # Branch protection: prevent direct commits to main.
+  # ---------------------------------------------------------------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: no-commit-to-branch
+        args: ["--branch", "main"]
+        # All changes to main must go through a pull request.
