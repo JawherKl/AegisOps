@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Patch the upstream Online Boutique manifest to inject OpenTelemetry
 environment variables, so all microservices export traces to the
