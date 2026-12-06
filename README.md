@@ -307,9 +307,11 @@ The LLM and agent layers are installed in Phase 1 Step 5 (see the roadmap below)
 ## Project Structure
 
 ```
-aegisops/
+AegisOps/
 ├── README.md
 ├── LICENSE
+├── CONTRIBUTING.md
+├── .pre-commit-config.yaml
 ├── Makefile                          # make up / down / deploy-app / verify-otel-env
 ├── pyproject.toml                    # Python packaging + dev extras
 │
