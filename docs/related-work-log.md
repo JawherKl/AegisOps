@@ -1,7 +1,7 @@
 # Related Work Log — Novelty Risk Register & Literature Watch
 
 > **Status:** Living document. Last full review: **2026-Q4**.
-> **Owner:** [Your name]
+> **Owner:** JawherKl
 > **Review cadence:** Every quarter (January, April, July, October).
 > **Purpose:** Track the fast-moving AIOps/LLM-DevOps landscape, quantify the
 > novelty risk to AegisOps, and maintain an explicit record of how the
