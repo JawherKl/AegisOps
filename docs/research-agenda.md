@@ -1,8 +1,7 @@
 # AegisOps Research Agenda
 
-> **Status:** Phase 1 complete. This document articulates the PhD research
-> questions, the three thrusts that address them, and the empirical
-> contributions each thrust will produce.
+> **Status:** Phase 1 complete. <br>
+> This document articulates the PhD research questions, the three thrusts that address them, and the empirical contributions each thrust will produce.
 
 ---
 
