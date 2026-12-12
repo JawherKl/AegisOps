@@ -18,7 +18,7 @@
 
 ## What is AegisOps?
 
-AegisOps is an **open, reproducible research testbed** for investigating how Large Language Models (LLMs) and classical ML can make DevOps pipelines and cloud infrastructure *self-observing, self-diagnosing, and self-healing **safely**.
+AegisOps is an **open, reproducible research testbed** for investigating how Large Language Models (LLMs) and classical ML can make DevOps pipelines and cloud infrastructure self-observing, self-diagnosing, and self-healing **safely**.
 
 Unlike AI-DevOps tools that demonstrate automation in isolation, AegisOps provides a **controlled experimental environment** where every claim about an agent's diagnostic accuracy or remediation safety can be reproduced from a clean `git clone`:
 
