@@ -1,7 +1,3 @@
-Below is complete, research-grade content for `docs/related-work-log.md`. It is structured as a **living document** — a novelty-risk register, a competitor map, an interoperability plan, and a repeatable quarterly review protocol — rather than a static bibliography. Paste it as-is; the tables are designed to be appended to every quarter.
-
----
-
 # Related Work Log — Novelty Risk Register & Literature Watch
 
 > **Status:** Living document. Last full review: **2026-Q4**.
