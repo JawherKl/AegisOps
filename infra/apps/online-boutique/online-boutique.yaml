@@ -1023,12 +1023,14 @@ spec:
             limits:
               memory: 256Mi
               cpu: 125m
+              ephemeral-storage: 1Gi
             requests:
               cpu: 70m
               memory: 200Mi
       volumes:
         - name: redis-data
-          emptyDir: {}
+          emptyDir:
+            sizeLimit: 1Gi
 ---
 apiVersion: v1
 kind: Service
