@@ -990,6 +990,7 @@ spec:
       labels:
         app: redis-cart
     spec:
+      automountServiceAccountToken: false
       securityContext:
         fsGroup: 1000
         runAsGroup: 1000
@@ -1059,6 +1060,7 @@ spec:
       labels:
         app: paymentservice
     spec:
+      automountServiceAccountToken: false
       serviceAccountName: paymentservice
       terminationGracePeriodSeconds: 5
       securityContext:
